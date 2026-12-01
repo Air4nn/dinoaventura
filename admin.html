@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Administrador | DinoAventura Decoraciones</title>
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="description" content="Panel de administración de DinoAventura Decoraciones.">
+  <link rel="icon" href="img/logo-principal.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <!-- Lilita One: la tipografia mas cercana (y gratuita) al rotulo del logo. Nunito: texto de lectura. -->
+  <link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/estilos.css">
+  <link rel="stylesheet" href="css/admin-videos.css">
+</head>
+<body>
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+  <!-- ENCABEZADO (igual en todas las paginas): rotulo del logo y menu. aria-current marca la pagina actual. -->
+  <header class="header">
+    <div class="contenedor nav">
+      <a href="index.html" class="logo"><img src="img/logo-palabra.png" alt="DinoAventura Decoraciones, inicio" width="157" height="52"></a>
+      <button class="menu-btn" id="menuBtn" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
+      <nav id="menu" class="menu">
+        <a href="index.html">Inicio</a>
+        <a href="nosotros.html">Quiénes somos</a>
+        <a href="servicios.html">Servicios</a>
+        <a href="catalogo.html">Catálogo</a>
+        <a href="galeria.html">Galería</a>
+        <a href="cotizar.html">Cotizar</a>
+        <a href="contacto.html">Contacto</a>
+        <a class="pill" href="pedido.html">Mi pedido (<span id="contadorPedido">0</span>)</a>
+      </nav>
+    </div>
+  </header>
+  <main id="contenido">
+    <section class="banner"><div class="contenedor"><h1 class="rotulo">Administrador</h1><p>Edita precios, paquetes y datos de contacto</p></div><svg class="ola" viewBox="0 0 1440 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 30 C240 70 480 0 720 30 S1200 60 1440 20 V60 H0Z"/></svg></section>
+    <section class="seccion seccion-admin">
+      <div class="contenedor">
+        <p class="aviso" id="avisoSinConfig" hidden>La base de datos no está configurada: completa <code>url</code> y <code>clave</code> en <code>js/supabase-config.js</code>.</p>
+        <p class="aviso" id="mensaje" role="status" aria-live="polite" hidden></p>
+
+        <!-- 1) Inicio de sesión -->
+        <form id="formLogin" class="tarjeta admin-caja texto-ancho" novalidate hidden>
+          <h2>Iniciar sesión</h2>
+          <label>Correo <input type="email" id="loginCorreo" autocomplete="username" required></label>
+          <label>Contraseña <input type="password" id="loginClave" autocomplete="current-password" required></label>
+          <button class="btn" type="submit">Entrar</button>
+        </form>
+
+        <!-- 2) Panel (solo con sesión iniciada) -->
+        <div id="panel" hidden>
+          <p class="admin-barra"><span>Sesión: <b id="quienSoy"></b></span> <button class="btn btn-verde" type="button" id="btnSalir">Cerrar sesión</button> <a class="btn" href="index.html">Ver el sitio</a></p>
+
+          <form id="formAjustes" class="tarjeta admin-caja" novalidate>
+            <h2>Datos de la empresa</h2>
+            <label>WhatsApp (con 57 al inicio, solo números) <input type="text" inputmode="numeric" id="aj-whatsapp" placeholder="573001234567"></label>
+            <label>Correo <input type="text" id="aj-correo"></label>
+            <label>Horario <input type="text" id="aj-horario"></label>
+            <label>Zona <input type="text" id="aj-zona"></label>
+            <label>Instagram (enlace completo, https://...) <input type="text" id="aj-instagram"></label>
+            <label>Facebook (enlace completo) <input type="text" id="aj-facebook"></label>
+            <label>TikTok (enlace completo) <input type="text" id="aj-tiktok"></label>
+            <button class="btn" type="submit">Guardar datos</button>
+          </form>
+
+          <h2 class="admin-titulo">Paquetes y precios</h2>
+          <div id="listaAdmin" class="admin-lista"></div>
+          <button class="btn btn-verde" type="button" id="btnNuevo">Agregar paquete</button>
+
+          <div class="tarjeta admin-caja" id="cajaImportar" hidden>
+            <h2>Cargar datos iniciales</h2>
+            <p>La base de datos está vacía. Este botón copia a la base los datos actuales de <code>config.js</code> y <code>productos.js</code> (una sola vez).</p>
+            <button class="btn" type="button" id="btnImportar">Cargar datos iniciales</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="footer">
+    <img src="img/logo-principal.png" alt="" width="42" height="52">
+    <p class="eslogan">¡Diversión Prehistórica!</p>
+    <p>© <span id="anio"></span> DinoAventura Decoraciones. Bogotá, Colombia.</p>
+  </footer>
+  <a class="wa-flotante" data-wa target="_blank" rel="noopener" aria-label="Escribir por WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z"/><path fill="#fff" d="M8.6 7.5c-.4 0-.8.2-1 .7-.4 1 .1 2.4 1.3 3.9 1.3 1.6 2.9 2.7 4.4 2.9.6.1 1.3-.4 1.5-1 .1-.3 0-.5-.2-.6l-1.3-.7c-.2-.1-.4 0-.5.1l-.5.6c-1-.4-1.9-1.3-2.4-2.3l.5-.5c.1-.1.2-.3.1-.5l-.7-1.4c-.1-.2-.3-.2-.5-.2z"/></svg></a>
+  <!-- ORDEN de scripts: datos primero, luego la logica que los usa. -->
+  <script src="js/config.js"></script>
+  <script src="js/productos.js"></script>
+  <script src="js/supabase-config.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/pedido.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>

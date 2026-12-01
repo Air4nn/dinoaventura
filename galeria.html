@@ -11,6 +11,7 @@
   <!-- Lilita One: la tipografia mas cercana (y gratuita) al rotulo del logo. Nunito: texto de lectura. -->
   <link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/estilos.css">
+  <link rel="stylesheet" href="css/admin-videos.css">
 </head>
 <body>
   <a class="saltar" href="#contenido">Saltar al contenido</a>
@@ -45,6 +46,13 @@
         <div class="car-puntos" id="carruselPuntos"></div>
       </div>
     </section>
+    <!-- Videos: videos.js los dibuja desde js/videos-datos.js; la seccion sigue oculta mientras no haya videos -->
+    <section class="seccion alterna" id="seccionVideos" hidden>
+      <div class="contenedor">
+        <h2>Dino te presenta</h2>
+        <div class="videos" id="listaVideos"></div>
+      </div>
+    </section>
   </main>
   <footer class="footer">
     <img src="img/logo-principal.png" alt="" width="42" height="52">
@@ -55,9 +63,13 @@
   <!-- ORDEN de scripts: datos primero, luego la logica que los usa. -->
   <script src="js/config.js"></script>
   <script src="js/productos.js"></script>
+  <script src="js/supabase-config.js"></script>
+  <script src="js/datos-remotos.js"></script>
   <script src="js/main.js"></script>
   <script src="js/pedido.js"></script>
   <script src="js/galeria.js"></script>
   <script src="js/carrusel.js"></script>
+  <script src="js/videos-datos.js"></script>
+  <script src="js/videos.js"></script>
 </body>
 </html>
