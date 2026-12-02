@@ -1,10 +1,10 @@
-// carrusel.js : carrusel dinamico de la galeria (galeria.html). Lee las fotos de GALERIA (galeria.js),
-// crea una diapositiva por foto y las mueve con transform. Funciona con botones, puntos, flechas del
-// teclado y deslizando el dedo. Si GALERIA esta vacia muestra 3 espacios de ejemplo con el logo.
+//Es el carrusel de la galeria (galeria.html), lee las fotos de GALERIA (galeria.js),
+//crea una diapositiva por foto y las mueve con transform. Funciona con botones, puntos, flechas del
+//teclado y deslizando el dedo. Si GALERIA esta vacia muestra 3 espacios de ejemplo con el logo
 (function () {
   const pista = $("#carruselPista");
   if (!pista) return;
-  // Si galeria.js tiene un error de sintaxis, GALERIA no existe: se usan los espacios de ejemplo en vez de romper la pagina.
+  //Si galeria.js tiene un error de sintaxis, GALERIA no existe = se usan los espacios de ejemplo en vez de romper la pagina.
   const lista = typeof GALERIA !== "undefined" ? GALERIA : [];
   const fotos = lista.length ? lista : [
     { titulo: "Aquí irá tu primera foto", texto: "Agrega tus imágenes en js/galeria.js", vacia: true },
@@ -23,13 +23,13 @@
   puntos.innerHTML = fotos.map((f, i) => `<button type="button" aria-label="Ir a la foto ${i + 1}"></button>`).join("");
   const botones = [...puntos.children];
 
-  function ir(n) {                                         // mueve la pista y marca el punto activo
+  function ir(n) {                                         //mueve la pista y marca el punto activo
     actual = (n + fotos.length) % fotos.length;
     pista.style.transform = `translateX(-${actual * 100}%)`;
     botones.forEach((b, i) => b.setAttribute("aria-current", i === actual));
   }
   function parar() { clearInterval(reloj); reloj = null; }
-  function arrancar() {                                    // cambia sola cada 5 s (salvo si se pidieron menos animaciones)
+  function arrancar() {                                    //cambia sola cada 5 segundos
     if (fotos.length < 2 || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     parar(); reloj = setInterval(() => ir(actual + 1), 5000);
   }

@@ -1,6 +1,5 @@
-// videos.js : dibuja la sección "Dino te presenta" de galeria.html con la lista VIDEOS (videos-datos.js).
-// Los videos usan preload="metadata" (no se descargan completos hasta darle play, para no gastar datos en celular)
-// y playsinline (se reproducen dentro de la página en iPhone).
+//Dibuja la seccion "Dino te presenta" de galeria.html con la lista VIDEOS (videos-datos.js)
+//Los videos usan preload="metadata" (no se descargan completos hasta darle play)
 (function () {
   const seccion = document.getElementById("seccionVideos"), lista = document.getElementById("listaVideos");
   if (!seccion || !lista || typeof VIDEOS === "undefined" || !VIDEOS.length) return;

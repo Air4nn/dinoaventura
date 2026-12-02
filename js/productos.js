@@ -1,5 +1,4 @@
-// productos.js : catalogo. Cada paquete es un objeto. categoria: "cumpleaños", "baby shower" o "temática".
-// imagen: ruta de la foto del paquete (ej. "img/productos/dino-basico.jpg"). Si se deja vacia, se muestra el logo.
+//CATALOGO cada paquete es un objeto categoria: "cumpleaños", "baby shower" o "temática".
 const PRODUCTOS = [
   { id: 1, nombre: "Dino básico", categoria: "cumpleaños", descripcion: "Arco de globos, mesa principal y centros de mesa.", precio: 250000, imagen: "img/productos/dinobasico.webp" },
   { id: 2, nombre: "Dino aventura", categoria: "cumpleaños", descripcion: "Todo lo básico más fondo temático y mesa de dulces.", precio: 450000, imagen: "img/productos/dinoaventuras.webp" },
