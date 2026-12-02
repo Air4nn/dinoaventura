@@ -9,14 +9,14 @@
   <link rel="icon" href="img/logo-principal.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <!-- Lilita One: la tipografia mas cercana (y gratuita) al rotulo del logo. Nunito: texto de lectura. -->
+  <!--Tipografia-->
   <link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/estilos.css">
   <link rel="stylesheet" href="css/admin-videos.css">
 </head>
 <body>
   <a class="saltar" href="#contenido">Saltar al contenido</a>
-  <!-- ENCABEZADO (igual en todas las paginas): rotulo del logo y menu. aria-current marca la pagina actual. -->
+  <!--ENCABEZADO = rotulo del logo y menu-->
   <header class="header">
     <div class="contenedor nav">
       <a href="index.html" class="logo"><img src="img/logo-palabra.png" alt="DinoAventura Decoraciones, inicio" width="157" height="52"></a>
@@ -41,7 +41,7 @@
         <p class="aviso" id="avisoSinConfig" hidden>La base de datos no está configurada: completa <code>url</code> y <code>clave</code> en <code>js/supabase-config.js</code>.</p>
         <p class="aviso" id="mensaje" role="status" aria-live="polite" hidden></p>
 
-        <!-- 1) Inicio de sesión -->
+        <!--Inicio de sesion-->
         <form id="formLogin" class="tarjeta admin-caja texto-ancho" novalidate hidden>
           <h2>Iniciar sesión</h2>
           <label>Correo <input type="email" id="loginCorreo" autocomplete="username" required></label>
@@ -49,7 +49,7 @@
           <button class="btn" type="submit">Entrar</button>
         </form>
 
-        <!-- 2) Panel (solo con sesión iniciada) -->
+        <!--Panel (solo con sesion iniciada)-->
         <div id="panel" hidden>
           <p class="admin-barra"><span>Sesión: <b id="quienSoy"></b></span> <button class="btn btn-verde" type="button" id="btnSalir">Cerrar sesión</button> <a class="btn" href="index.html">Ver el sitio</a></p>
 
