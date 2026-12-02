@@ -4,6 +4,6 @@
 // reglas RLS de supabase/esquema.sql. NUNCA pegues aquí la clave "service_role" ni "secret".
 // Los encuentras en Supabase > Project Settings > API (Project URL y la clave pública "anon" o "publishable").
 const SUPABASE = {
-  url: "",     // ejemplo: "https://abcdefgh.supabase.co"
-  clave: ""    // clave pública (anon / publishable)
+  url: "https://dcsjcxxsgtwfwyemjrsh.supabase.co",     // ejemplo: "https://abcdefgh.supabase.co"
+  clave: "sb_publishable_AsCkyfwSS7Kv7SU_X23fnw_-zWPcEDs"    // clave pública (anon / publishable)
 };

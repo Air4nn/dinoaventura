@@ -53,4 +53,4 @@ create policy "productos_admin" on public.productos for all to authenticated usi
 
 -- 3) ADMINISTRADOR ----------------------------------------------------------------------------------------------
 -- Cambia el correo por el tuyo (el mismo con el que crearás el usuario en Authentication > Users).
-insert into public.admins (email) values ('TU_CORREO_DE_ADMIN@ejemplo.com') on conflict do nothing;
+insert into public.admins (email) values ('estiben4287@gmail.com') on conflict do nothing;
