@@ -9,6 +9,8 @@
   const CATEGORIAS = ["cumpleaños", "baby shower", "temática"];
   const CAMPOS_AJUSTES = ["whatsapp", "correo", "horario", "zona", "instagram", "facebook", "tiktok"];
   let sesion = null, productos = [];
+  const baseUrl = () => String(SUPABASE.url || "").trim().replace(/\/+$/, "");   // tolera espacios y una "/" final
+  const claveApi = () => String(SUPABASE.clave || "").trim();
 
   // ---------- Mensajes ----------
   function avisar(texto, tipo) {
@@ -19,18 +21,18 @@
 
   // ---------- Conexión con Supabase ----------
   async function pedir(ruta, { metodo = "GET", cuerpo, prefer, reintento = true, publico = false } = {}) {
-    const cab = { apikey: SUPABASE.clave };
+    const cab = { apikey: claveApi() };
     if (sesion && !publico) cab.Authorization = "Bearer " + sesion.token;
     if (cuerpo !== undefined) cab["Content-Type"] = "application/json";
     if (prefer) cab.Prefer = prefer;
     let r;
-    try { r = await fetch(SUPABASE.url + ruta, { method: metodo, headers: cab, body: cuerpo === undefined ? undefined : JSON.stringify(cuerpo) }); }
+    try { r = await fetch(baseUrl() + ruta, { method: metodo, headers: cab, body: cuerpo === undefined ? undefined : JSON.stringify(cuerpo) }); }
     catch (e) { throw new Error("No hay conexión con la base de datos. Revisa tu internet o si el proyecto de Supabase está pausado."); }
     if (r.status === 401 && sesion && reintento && !publico && await renovar()) return pedir(ruta, { metodo, cuerpo, prefer, reintento: false });
     if (!r.ok) {
-      let msg = "Error " + r.status;
-      try { const j = await r.json(); msg = j.msg || j.message || j.error_description || msg; } catch (e) { /* sin cuerpo */ }
-      const err = new Error(msg); err.estado = r.status; throw err;
+      let msg = "Error " + r.status, codigo = "";
+      try { const j = await r.json(); msg = j.msg || j.message || j.error_description || msg; codigo = j.code || j.error_code || ""; } catch (e) { /* sin cuerpo */ }
+      const err = new Error(msg); err.estado = r.status; err.codigo = String(codigo); throw err;
     }
     const texto = await r.text();
     return texto ? JSON.parse(texto) : null;
@@ -156,8 +158,14 @@
       const nAj = await cargarAjustes(), nProd = await cargarProductos();
       $id("cajaImportar").hidden = nAj > 0 || nProd > 0;
     } catch (err) {
-      if (err.estado === 401 || err.estado === 403) { cerrarSesion(); avisar("La sesión expiró. Inicia sesión de nuevo.", "error"); }
-      else avisar("No se pudieron cargar los datos: " + err.message, "error");
+      const detalle = `${err.message}${err.codigo ? " (código " + err.codigo + ")" : ""} [HTTP ${err.estado || "?"}]`;
+      console.error("DinoAventura admin:", err);
+      const m = String(err.message).toLowerCase();
+      let pista = "";
+      if (err.codigo === "42501" || m.includes("permission denied")) pista = " Falta dar permisos a las tablas: ejecuta en Supabase (SQL Editor) el bloque de permisos de supabase/esquema.sql.";
+      else if (err.estado === 404 || m.includes("schema cache") || m.includes("could not find the table")) pista = " Las tablas no existen o no están expuestas: ejecuta supabase/esquema.sql completo en el SQL Editor.";
+      if (err.estado === 401) { cerrarSesion(); avisar("La base rechazó la sesión: " + detalle + ". Inicia sesión de nuevo.", "error"); }
+      else avisar("Entraste, pero no se pudieron cargar los datos: " + detalle + "." + pista, "error");   // la sesión se queda abierta
     }
   }
   async function iniciarSesion(e) {
@@ -168,12 +176,18 @@
       const d = await pedir("/auth/v1/token?grant_type=password", { metodo: "POST", cuerpo: { email: correo, password: clave }, publico: true });
       guardarSesion(d, correo); $id("loginClave").value = ""; avisar("", ""); await entrarAlPanel();
     } catch (err) {
-      avisar(err.estado === 400 ? "Correo o contraseña incorrectos." : "No se pudo iniciar sesión: " + err.message, "error");
+      const m = String(err.message || "").toLowerCase();
+      let texto;
+      if (m.includes("not confirmed")) texto = "El usuario existe pero no está confirmado. En Supabase (Authentication > Users) bórralo y créalo de nuevo marcando \"Auto Confirm User\".";
+      else if (m.includes("invalid login") || m.includes("invalid_grant")) texto = "Correo o contraseña incorrectos.";
+      else if (m.includes("api key") || m.includes("apikey")) texto = "La clave pública de js/supabase-config.js no es válida. Copia de nuevo la clave anon / publishable de Supabase (Project Settings > API).";
+      else texto = "No se pudo iniciar sesión: " + err.message;
+      avisar(texto, "error");
     }
   }
 
   // ---------- Arranque ----------
-  if (!SUPABASE.url || !SUPABASE.clave) { $id("avisoSinConfig").hidden = false; return; }
+  if (!baseUrl() || !claveApi()) { $id("avisoSinConfig").hidden = false; return; }
   try { sesion = JSON.parse(sessionStorage.getItem(CLAVE_SESION)); } catch (e) { sesion = null; }
   $id("formLogin").addEventListener("submit", iniciarSesion);
   $id("formAjustes").addEventListener("submit", guardarAjustes);

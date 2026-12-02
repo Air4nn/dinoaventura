@@ -37,6 +37,12 @@ language sql security definer set search_path = public stable as $$
 $$;
 grant execute on function public.es_admin() to anon, authenticated;
 
+-- Permisos de las tablas (en versiones nuevas de Supabase las tablas creadas con SQL pueden no quedar accesibles por la API
+-- hasta que se otorgan). Es seguro repetirlos: lo que protege los datos son las políticas RLS de más abajo.
+grant usage on schema public to anon, authenticated;
+grant select on public.ajustes, public.productos to anon, authenticated;
+grant insert, update, delete on public.ajustes, public.productos to authenticated;
+
 -- Lectura pública: los visitantes ven los ajustes y los paquetes ACTIVOS.
 drop policy if exists "ajustes_lectura_publica" on public.ajustes;
 create policy "ajustes_lectura_publica" on public.ajustes for select to anon, authenticated using (true);
@@ -53,4 +59,7 @@ create policy "productos_admin" on public.productos for all to authenticated usi
 
 -- 3) ADMINISTRADOR ----------------------------------------------------------------------------------------------
 -- Cambia el correo por el tuyo (el mismo con el que crearás el usuario en Authentication > Users).
-insert into public.admins (email) values ('estiben4287@gmail.com') on conflict do nothing;
+insert into public.admins (email) values ('TU_CORREO_DE_ADMIN@ejemplo.com') on conflict do nothing;
+
+-- 4) Refrescar la API para que reconozca las tablas y permisos nuevos
+notify pgrst, 'reload schema';
